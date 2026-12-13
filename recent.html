@@ -171,7 +171,7 @@ function render() {
   const here = store.get('here')
   const list = $('list')
   list.replaceChildren()
-  const emit = (s, depth) => {
+  const emit = (s, depth, parentProject) => {
     const a = el('a', ['row', s.status, s.archived && 'archived', s.id === here && 'here'].filter(Boolean).join(' '))
     a.href = `claude://claude.ai/epitaxy/${encodeURIComponent(s.id)}`
     a.style.paddingLeft = `${10 + depth * 12}px`
@@ -183,7 +183,8 @@ function render() {
     title.append(s.title)
     const sub = el('div', 'sub')
     const parent = depth ? null : byId.get(s.parent)
-    if (!byProject) {
+    // A sub-session repeats its parent's project only when it moved somewhere else
+    if (!byProject && s.project !== parentProject) {
       const p = el('span', 'proj', s.project)
       p.style.setProperty('--p', hue(s.project))
       sub.append(p)
@@ -192,7 +193,7 @@ function render() {
     if (note) sub.append(el('span', 'detail', note))
     a.append(title, el('div', 'when', ago(s.at)), sub)
     list.append(a)
-    if (depth < 8) for (const k of (kids.get(s.id) || []).sort((a, b) => b.at - a.at)) emit(k, depth + 1)
+    if (depth < 8) for (const k of (kids.get(s.id) || []).sort((a, b) => b.at - a.at)) emit(k, depth + 1, s.project)
   }
   for (const [name, items] of groups) {
     if (!items.length) continue
