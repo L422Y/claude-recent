@@ -112,6 +112,8 @@ for (const id of ['byProject', 'archived']) {
   }
 }
 $('q').oninput = render
+// Rows are links, and links drag by default; nothing in the panel should
+document.addEventListener('dragstart', e => e.preventDefault())
 
 // "/" jumps to the filter, arrows move between rows, Enter opens the focused row
 document.onkeydown = e => {
