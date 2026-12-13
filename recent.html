@@ -29,7 +29,10 @@
     margin: 0; color: var(--ink);
     font: 13px/1.4 'IBM Plex Sans', -apple-system, system-ui, sans-serif;
     -webkit-font-smoothing: antialiased;
+    /* A panel, not a document: no text selection, except in the filter box */
+    -webkit-user-select: none; user-select: none; cursor: default;
   }
+  #q { -webkit-user-select: text; user-select: text; cursor: text; }
 
   header { position: sticky; top: 0; z-index: 1; background: var(--bg); padding: 8px 8px 4px; }
   #q {
